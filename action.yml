@@ -1,0 +1,19 @@
+name: Mr Ballu
+description: A bear on your GitHub profile that grows with your contributions.
+author: Butwal Hacks
+branding:
+  icon: trending-up
+  color: red
+inputs:
+  user:
+    description: GitHub username to count. Leave it out to use the owner of the repository.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BALLU_USER: ${{ inputs.user }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python3 -B "$GITHUB_ACTION_PATH/src/card.py"
