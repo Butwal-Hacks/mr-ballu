@@ -10,6 +10,14 @@ FILE = 'mr-ballu.svg'
 PHASES = [(0, 'Newborn'), (10, 'Cub'), (50, 'Explorer'), (200, 'Learner'), (600, 'Hacker'), (1500, 'Builder'), (4000, 'Big Ballu'), (10000, 'Giant'), (25000, 'Mountain'), (50000, 'Legend')]
 REST_DAYS, PARTY_DAYS, STEP = 14, 7, 1000
 
+# What he says. One line a week, so the picture is not saved again every day. Never about resting too much.
+SAYS = {1: ('Hi! I am new here', 'Is that tea for me?', 'Peekaboo!'), 2: ('This hoodie has room', 'Which key is snacks?', 'I can sit! Look!'),
+    3: ('What does this key do?', 'Boop!', 'I found a button'), 4: ('Teach me one more?', 'I drew a semicolon', 'My feet do not reach'),
+    5: ('One more commit?', 'It works! But why?', 'Hi! Nice code'), 6: ('Let us build it!', 'I made a flag', 'Tall as a door now'),
+    7: ('Hello down there!', 'Hi, small friend!', 'Is this my street?'), 8: ('Peekaboo, town!', 'I will be careful', 'Tiny houses! Cute!'),
+    9: ('Best friends!', 'Snow tickles', 'Hi, helicopter!'), 10: ('Hello, Earth!', 'Nice view up here', 'I can see your house'),
+    'rest': ('Zzz... 5 more minutes', 'Zzz... honey... zzz', 'Zzz... good rest'), 'wake': ('Good morning!', 'Oh! Hello again!', 'Yaaawn... hi!'), 'joy': ('We did it!', 'High five!', 'Look at us go!')}
+
 class Problem(Exception):
     """Something the user can read and fix."""
 
@@ -37,6 +45,9 @@ def look(days, today):
     if phase(before) < phase(total) or before//STEP < total//STEP: return 'joy', streak, weeks
     return '', streak, weeks
 
+def says(p, mood, today):
+    lines = SAYS[mood or p]; return lines[today.toordinal()//7 % len(lines)]
+
 # ---------- drawing
 def card(user, days, today):
     import build, motion, parts, scenes
@@ -60,6 +71,7 @@ def card(user, days, today):
         finally: scenes.GLOW = False
         on = [mood]*bool(mood)+['gold']*bool(streak)+['glow']*(streak == 52)
         css += ''.join(motion.LOOKS[c] for c in on); classes = ' '.join(on)
+    body += scenes.bubble(p, says(p, mood, today))
     e = lambda v: html.escape(str(v), quote=True); s = '' if total == 1 else 's'
     if p < len(PHASES):
         goal, following = PHASES[p]; part = (total-need)/(goal-need); left = f'{goal-total:,} more to {following}'

@@ -68,6 +68,8 @@ These show what is happening now. The pictures show phase 5, but your bear keeps
 | <img src="animated/d-streak-52-weeks.svg" width="200" alt="Mr Ballu, 52-week streak"> | 52-week streak | At least one contribution every week for 52 weeks | Gold, a richer red and a warm glow. |
 | <img src="animated/e-milestone.svg" width="200" alt="Mr Ballu, Milestone"> | Milestone | For 7 days after a new phase, or after every 1,000 contributions | Happy eyes and red ink marks. |
 
+He also says a short line in a speech bubble. He picks a new one every Sunday.
+
 If you have asked your device for less motion, he stands still.
 
 ## Settings

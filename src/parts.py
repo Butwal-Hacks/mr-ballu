@@ -204,7 +204,9 @@ def eye(x, y, mode, s=1, look=(0, 0), m=1):
     return f'<path d="M{n(x-a)} {n(y-2)}Q{n(x)} {n(y+36*s)} {n(x+a)} {n(y-2)}" fill="none" stroke="{WHITE}" stroke-width="10" stroke-linecap="round"/>'
 def face(eyes=('open', 'open'), mouth='smile', es=1, look=(4, 4), gap=64, tilt=-9, my=1):
     m = 'M0-88C30-88 46-66 54-54C82-38 91-14 90 8C88 58 46 88 0 88C-48 88-90 58-91 10C-92-20-74-42-50-58C-38-76-22-88 0-88Z'
-    o = [*(eye(q*(gap+(14 if e in ('closed', 'half') else 0)), -74 if e == 'closed' else -64 if e == 'half' else -60, e, es, look) for q, e in ((-1, eyes[0]), (1, eyes[1]))),
+    both = [eye(q*(gap+(14 if e in ('closed', 'half') else 0)), -74 if e == 'closed' else -64 if e == 'half' else -60, e, es, look) for q, e in ((-1, eyes[0]), (1, eyes[1]))]
+    if MOVE and eyes[1] == 'open': both[1] = A(both[1], 'wk')+A(eye(gap+8, -72, 'closed', es), 'wa', css='opacity:0')   # the wink
+    o = [*both,
         P(m, CREAM), brush('M-82 34C-66 74-26 90 6 88C44 86 74 60 84 34', 7, '#e0b26f'),
         E(0, -28, 41, 26, '#38201a'), brush('M-24-40C-10-50 12-49 24-41', 9, '#78503f')]
     br = -114-12*(es-1)
@@ -218,8 +220,10 @@ def face(eyes=('open', 'open'), mouth='smile', es=1, look=(4, 4), gap=64, tilt=-
     return G(o, 605, 268, 1, tilt, id='face')
 def head(shag=1, ear=0, face_s=1, face_y=0, **k):
     o = [P(tufts(HEAD, shag, .035), INK)]
-    if ear: o += [E(438, 128, ear, ear*.95, INK), E(764, 118, ear, ear*.95, INK), E(440, 132, ear*.56, ear*.5, '#33302f', -20), E(762, 122, ear*.56, ear*.5, '#33302f', 20)]
-    else: o += [brush('M428 124C452 92 486 98 506 134', 12, GREY), brush('M672 92C690 62 724 56 742 66', 12, GREY)]
+    if ear: o += [A([E(438, 128, ear, ear*.95, INK), E(440, 132, ear*.56, ear*.5, '#33302f', -20)], 'e1l', 470, 170), A([E(764, 118, ear, ear*.95, INK), E(762, 122, ear*.56, ear*.5, '#33302f', 20)], 'e1r', 734, 160)]
+    else:                                                               # these ears hide in the fur until they move
+        a, b = (P(d, INK) if MOVE else '' for d in ('M424 170C404 100 430 66 470 70C512 78 524 120 516 160Z', 'M690 140C672 90 694 52 734 50C774 54 790 100 776 150Z'))
+        o += [A(a+brush('M428 124C452 92 486 98 506 134', 12, GREY), 'e1l', 480, 170), A(b+brush('M672 92C690 62 724 56 742 66', 12, GREY), 'e1r', 730, 150)]
     o += [brush(d, 9, GREY) for d in ('M404 250Q428 214 462 208', 'M400 296Q424 270 444 262', 'M732 148Q770 160 782 204', 'M764 232Q800 238 812 272', 'M418 334Q428 370 438 388', 'M790 300Q796 330 786 350')]
     o.append(G(face(**k), 605*(1-face_s), 268*(1-face_s)+face_y, face_s))
     return ''.join(o)

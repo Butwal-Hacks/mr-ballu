@@ -42,6 +42,10 @@ class Drawing(unittest.TestCase):
                     svg = card.card('someone', {T: need}, T)
                 ET.fromstring(svg); self.assertIn(name, svg); self.assertLess(len(svg), 100_000)
                 self.assertNotRegex(svg, r'<script|<image|<foreignObject|href=|@import|url\((?!#)')
+    def test_line_changes_once_a_week(self):
+        week = [dt.date(2026, 6, 14)+dt.timedelta(days=i) for i in range(8)]      # Sunday to Sunday
+        for key in (5, 10): self.assertEqual([len({card.says(key, '', d) for d in week[:7]}), card.says(key, '', week[6]) == card.says(key, '', week[7])], [1, False])
+        self.assertIn('Zzz', card.says(7, 'rest', T))
     def test_same_input_same_card(self):
         self.assertEqual(card.card('a', {T: 700}, T), card.card('a', {T: 700}, T))
     def test_escaping(self):

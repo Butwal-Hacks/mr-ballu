@@ -8,7 +8,7 @@ def rect(x, y, w, h): return f'M{x} {y}H{x+w}V{y+h}H{x}Z'
 GLOW = False   # card.py turns this on for a 52-week streak
 def put(b, x, y, s, base=1080, mid=520):
     glow = ''.join(A(P(el(605, mid, r, r), c), 'gl', 605, mid) for r, c in ((760, '#ffb54a55'), (620, '#ffc65a77'), (490, '#ffdf8f99'))) if GLOW else ''
-    return G(glow+A(b, 'br', 605, base), x, y, s, id='ballu')
+    return G(glow+A(A(b, 'br', 605, base), 'ho', 605, base), x, y, s, id='ballu')
 
 def cup(x, y, s, c='#e9b44c'):
     return G([S(el(2, 100, 92, 15), '#fff3d6', 3), S('M58 22C96 14 96 74 50 70L52 60C78 60 78 30 58 34Z', c, 3), S('M-60 0C-58 60-44 96-30 102H34C48 96 60 60 62 0Z', c, 3.4), S(el(1, 0, 61, 13), '#fff3d6', 3), E(1, 2, 50, 8, '#a8612d'),
@@ -119,7 +119,7 @@ def s6(**look):
 def s7(**look):
     o = [P('M0 0H640V400H0Z', '#a9d8e6'), P(el(92, 70, 30, 30), '#ffe28a'), cloud(180, 76, .6), cloud(566, 66, .75), P('M0 300C110 262 190 292 300 270C420 246 520 284 640 256V400H0Z', '#a9c98a'), P('M0 344C160 328 440 336 640 326V400H0Z', '#7fae62'), B('M0 344C160 328 440 336 640 326', 3),
         house(30, 350, 112, 3, '#f0a06a', 46), tree(166, 350, .9), house(486, 346, 118, 2, '#8fc4c0', 50, 'tin'), tree(462, 346, .8), tree(622, 352, 1)]
-    return ''.join(o)+E(316, 378, 150, 10, '#2f4f2255')+put(b_wave(**look), 138, 26, .302)+E(196, 388, 14, 3, '#2f4f2255')+person(192, 388, 44, '#ffc93f')
+    return ''.join(o)+E(316, 378, 150, 10, '#2f4f2255')+put(b_wave(**look), 138, 26, .302)+E(196, 388, 14, 3, '#2f4f2255')+A(person(192, 388, 44, '#ffc93f'), 'pj', 192, 388)
 def s8(**look):
     o = [P('M0 0H640V400H0Z', '#fbdca0'), P(el(548, 78, 34, 34), '#fff3cf'), P('M0 214L60 176L120 204L190 160L260 210L380 206L450 160L520 206L590 172L640 200V400H0Z', '#c9d3a0'), A(cloud(66, 112, .55)+bird(130, 76)+bird(156, 88), 'dr'), A(cloud(566, 142, .5), 'dr', css='animation-duration:3s')]
     o.append(put(b_giant(legs=0, **look), 137, 14, .304, 850))
@@ -179,9 +179,17 @@ HEADS = [(418, 240), (336, 156), (276, 183), (319, 130), (306, 105), (231, 142),
 def sleep_marks(x, y):
     """Cool tint and z letters."""
     d = '<path d="M-10-12H10L-10 12H10" fill="none" stroke="{}" stroke-width="{}" stroke-linejoin="round" stroke-linecap="round"/>'
-    z = ''.join(A(G(d.format(INK, 9)+d.format('#f0f5fa', 5), x+a, y+b, k, r), 'zz', x+a, y+b, f'animation-delay:-{i*.4:.1f}s') for i, (a, b, k, r) in enumerate(((84, -14, .6, 8), (106, -36, .8, -6), (130, -60, 1, 8))))
+    at = ((100, 60, .6, 8), (126, 46, .8, -6), (154, 34, 1, 8)) if y < 110 else ((84, -14, .6, 8), (106, -36, .8, -6), (130, -60, 1, 8))   # below the speech bubble
+    z = ''.join(A(G(d.format(INK, 9)+d.format('#f0f5fa', 5), x+a, y+b, k, r), 'zz', x+a, y+b, f'animation-delay:-{i*.4:.1f}s') for i, (a, b, k, r) in enumerate(at))
     return P(rect(0, 0, 640, 400), '#35507c4d')+z
 def joy_marks(x, y):
     """The red ink marks of the milestone picture, around the head."""
     m = ''.join(G(P('M-5 14L6 13L0-13Z', '#d7141a', f' stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"'), x+100*math.cos(math.radians(a)), y+100*math.sin(math.radians(a)), 1.15, a-90) for a in (-166, -146, 176, -34, -14, 4))
     return A(m, 'bm', x, y)
+
+# ---------- the speech bubble: left edge, middle y, and the point near the mouth that the tail shows
+SPEECH = [(386, 66, 440, 150), (404, 34, 398, 92), (372, 76, 356, 130), (222, 27, 326, 50), (364, 24, 372, 70), (330, 40, 310, 96), (384, 74, 392, 112), (378, 34, 396, 74), (390, 100, 384, 126), (392, 44, 396, 74)]
+def bubble(p, line, size=19):
+    x, y, a, b = SPEECH[p-1]; w, h = .56*size*len(line)+30, 36; x = min(x, 630-w)+w/2
+    c = min(max(a, x-w/2+30), x+w/2-30); d = f'M{x-w/2+16:.0f} {y-h/2:.0f}H{x+w/2-16:.0f}Q{x+w/2:.0f} {y-h/2:.0f} {x+w/2:.0f} {y}Q{x+w/2:.0f} {y+h/2:.0f} {x+w/2-16:.0f} {y+h/2:.0f}H{c+9:.0f}L{a} {b}L{c-9:.0f} {y+h/2:.0f}H{x-w/2+16:.0f}Q{x-w/2:.0f} {y+h/2:.0f} {x-w/2:.0f} {y}Q{x-w/2:.0f} {y-h/2:.0f} {x-w/2+16:.0f} {y-h/2:.0f}Z'
+    return f'<g class="sp" style="transform-origin:{a}px {b}px">{K(d, "#fffaf0", 3)}<text x="{x:.0f}" y="{y+size*.34:.0f}" font-size="{size}" font-weight="700" text-anchor="middle" fill="{INK}" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">{line}</text></g>'

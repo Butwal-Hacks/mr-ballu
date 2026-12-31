@@ -36,7 +36,7 @@ def b_cub(pal=PAL, eyes=('open', 'open'), mouth='open'):
 def b_crawl(pal=PAL, eyes=('open', 'open'), mouth='open'):
     """On all fours, coming to us, one paw on a key."""
     r = pal['red']
-    o = [furry('M900 520C1040 470 1170 560 1180 700C1190 800 1110 860 1000 850C900 850 860 700 900 520Z', 22, 46), leg([(1080, 760, 86), (1130, 830, 74), (1190, 868, 60)], 12), sole(1236, 838, 66, .74),
+    o = [furry('M900 520C1040 470 1170 560 1180 700C1190 800 1110 860 1000 850C900 850 860 700 900 520Z', 22, 46), leg([(1080, 760, 86), (1130, 830, 74), (1190, 868, 60)], 12), A(sole(1236, 838, 66, .74), 'lr', 1190, 850),
         shape('M390 640C420 460 700 380 900 440C1010 480 1040 640 1000 800C840 850 560 850 420 800Z', r),
         shape('M930 452C1010 490 1060 640 1026 812L972 822C1000 660 960 520 886 446Z', r, 13)] + [brush(f'M{a} {b}L{a+46} {b-10}', 6) for a, b in ((938, 530), (962, 590), (976, 650), (982, 710), (978, 764))]
     o += [brush('M720 470Q800 520 820 600', 10), brush('M880 760Q800 800 720 790', 9), leg([(930, 800, 76), (900, 850, 66), (850, 884, 54)], 12), foot(812, 872, 1, .72),
@@ -63,8 +63,9 @@ def b_crossed(pal=PAL, eyes=('open', 'open'), mouth='open', head_rot=-3, head_dy
     legs += brush('M236 940C270 870 360 850 440 862', 10, GREY)+brush('M980 940C950 870 860 850 790 866', 10, GREY)+brush('M420 1040C500 1000 540 990 580 985', 8, GREY)+brush('M800 1040C740 1000 700 990 650 985', 8, GREY)
     legs += sole(516, 1004, -62, .72)+sole(698, 1004, 62, .72)
     h = big_head(1, head_rot, 0, head_dy, shag=shag, eyes=eyes, mouth=mouth, look=look); top = collar(pal)+chest(pal, .82)
-    if arms == 'type':
-        return torso(pal, 0)+sleeve([(455, 505, 62), (340, 600, 80), (306, 720, 72), (330, 800, 60)], None, pal)+legs+laptop()+sleeve([(755, 505, 62), (890, 610, 82), (930, 720, 74), (800, 800, 54)], 'down', pal, hrot=-14, trim=.45)+top+h
+    if arms == 'type':                                                  # sometimes the typing arm becomes a waving one
+        hi = A(sleeve([(755, 505, 62), (900, 560, 80), (1000, 450, 70), (1030, 330, 54)], 'palm', pal, trim=.45), 'w1', css='opacity:0') if parts.MOVE else ''
+        return torso(pal, 0)+sleeve([(455, 505, 62), (340, 600, 80), (306, 720, 72), (330, 800, 60)], None, pal)+legs+laptop()+A(sleeve([(755, 505, 62), (890, 610, 82), (930, 720, 74), (800, 800, 54)], 'down', pal, hrot=-14, trim=.45), 'w0')+hi+top+h
     if arms == 'rest':
         return torso(pal, 0)+legs+laptop(1)+sleeve([(455, 505, 62), (320, 620, 82), (300, 740, 72), (420, 800, 52)], 'down', pal, hrot=20)+sleeve([(755, 505, 62), (890, 620, 82), (912, 740, 72), (780, 796, 52)], 'down', pal, hrot=-20)+top+h
     return torso(pal)+legs+laptop(1)+sleeve([(450, 520, 66), (310, 450, 82), (190, 330, 68), (165, 200, 54)], 'fist', pal, trim=.3)+sleeve([(760, 520, 66), (900, 460, 82), (1020, 350, 68), (1050, 220, 54)], 'back', pal, trim=.3)+top+h
@@ -108,7 +109,7 @@ def b_sit(pal=PAL, eyes=('open', 'open'), mouth='open'):
     """Sitting with both soles to us."""
     arms = [sleeve([(430, 510, 70), (270, 610, 92), (170, 740, 80), (130, 850, 60)], 'down', pal, hrot=10), sleeve([(780, 510, 70), (940, 610, 92), (1040, 740, 80), (1080, 850, 60)], 'down', pal, hrot=-10)]
     legs = leg([(500, 925, 74), (400, 936, 92), (330, 950, 84)])+leg([(710, 925, 74), (810, 936, 92), (880, 950, 84)])
-    return furry('M360 820C340 940 440 980 603 980C770 980 870 940 850 820Z', 14, 50)+upper(pal, arms, 1.14)+legs+brush('M400 850Q470 840 530 880', 9, GREY)+brush('M810 850Q740 840 680 880', 9, GREY)+sole(304, 948, -20, .98)+sole(906, 948, 20, .98)+big_head(1.02, 6, shag=1.35, es=.95, eyes=eyes, mouth=mouth, look=(6, -4))
+    return furry('M360 820C340 940 440 980 603 980C770 980 870 940 850 820Z', 14, 50)+upper(pal, arms, 1.14)+legs+brush('M400 850Q470 840 530 880', 9, GREY)+brush('M810 850Q740 840 680 880', 9, GREY)+A(sole(304, 948, -20, .98), 'll', 330, 1030)+A(sole(906, 948, 20, .98), 'lr', 880, 1030)+big_head(1.02, 6, shag=1.35, es=.95, eyes=eyes, mouth=mouth, look=(6, -4))
 
 def b_jump(pal=PAL, eyes=('land', 'land'), mouth='open'):
     legs = furry('M380 830C370 930 450 950 603 946C760 950 836 930 826 830Z', 14, 50)+A(leg([(490, 860, 110), (360, 940, 96), (262, 960, 84)])+sole(222, 968, -34, .95)+brush('M420 860Q360 880 320 890', 9, GREY), 'll', 490, 860)+A(leg([(720, 860, 110), (822, 960, 98), (800, 1070, 78)])+foot(812, 1086, -1, .92), 'lr', 720, 860)

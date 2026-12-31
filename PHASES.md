@@ -15,6 +15,8 @@ All your contributions since you joined GitHub are counted, so a quiet year does
 | 9 Mountain | 25,000 | snow peaks and a helicopter | arms around two peaks, clouds at the waist | wider again, long fur |
 | 10 Legend | 50,000 | the Earth | sitting on the Earth among the stars | shaggiest fur, cream outline |
 
+On the card he hops, winks, tilts his head and wiggles his ears. Some phases have their own trick: the Hacker stops typing to wave, Big Ballu and the small person wave to each other, and the Giant plays peekaboo behind the hill. A speech bubble shows a short line that fits the phase or the state. The line changes once a week, on Sunday.
+
 ## States
 
 The pictures in `states/` show them on the phase 5 bear. On your own card they are drawn on your own phase.
